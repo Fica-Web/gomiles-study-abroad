@@ -1,4 +1,13 @@
+import { useRef } from "react";
 import CityCard from "./CityCard";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 const cities = [
   {
@@ -39,29 +48,93 @@ const cities = [
 ];
 
 export default function StudentCities() {
+  const prevRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
   return (
-    <section id="cities" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+    <section id="cities" className="py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto relative">
+        <div className="text-center mb-16 flex flex-col items-center">
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Best Student <span className="text-primary">Cities</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
             Explore the most student-friendly cities across Turkey
           </p>
+
+          {/* Custom Navigation Buttons */}
+          <div className="w-full flex justify-end -mb-10">
+            <div className="hidden md:flex items-center gap-4">
+              <button
+                ref={prevRef}
+                className="w-12 h-12 rounded-full border border-border bg-white text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform" />
+              </button>
+              <button
+                ref={nextRef}
+                className="w-12 h-12 rounded-full border border-border bg-white text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 flex items-center justify-center shadow-sm hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group"
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <Swiper
+          spaceBetween={16}
+          slidesPerView={1.1}
+          centeredSlides={false}
+          loop={true}
+          autoplay={{
+            delay: 4000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          pagination={{
+            clickable: true,
+            dynamicBullets: true,
+          }}
+          navigation={{
+            prevEl: prevRef.current,
+            nextEl: nextRef.current,
+          }}
+          onBeforeInit={(swiper) => {
+            // @ts-ignore
+            swiper.params.navigation.prevEl = prevRef.current;
+            // @ts-ignore
+            swiper.params.navigation.nextEl = nextRef.current;
+          }}
+          breakpoints={{
+            640: {
+              slidesPerView: 2,
+              centeredSlides: false,
+            },
+            1024: {
+              slidesPerView: 3,
+              centeredSlides: false,
+            },
+            1280: {
+              slidesPerView: 3, // Strictly 3 items on big screens
+              centeredSlides: false,
+            },
+          }}
+          modules={[Autoplay, Pagination, Navigation]}
+          className="w-full !pb-16"
+        >
           {cities.map((city, index) => (
-            <CityCard
-              key={index}
-              name={city.name}
-              description={city.description}
-              highlights={city.highlights}
-              studentLife={city.studentLife}
-            />
+            <SwiperSlide key={index} className="h-auto">
+              <CityCard
+                name={city.name}
+                description={city.description}
+                highlights={city.highlights}
+                studentLife={city.studentLife}
+              />
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
     </section>
   );

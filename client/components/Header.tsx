@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Why Study", path: "/why-study" },
     { name: "Universities", path: "/universities" },
     { name: "Programs", path: "/programs" },
     { name: "Fees", path: "/fees" },

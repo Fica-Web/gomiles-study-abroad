@@ -26,10 +26,6 @@ export const router = createBrowserRouter([
                 element: <Index />,
             },
             {
-                path: "why-study",
-                element: <WhyStudy />,
-            },
-            {
                 path: "universities",
                 element: <Universities />,
             },

@@ -3,6 +3,7 @@ interface CityCardProps {
   description: string;
   highlights: string[];
   studentLife: string;
+  image: string;
 }
 
 export default function CityCard({
@@ -10,20 +11,23 @@ export default function CityCard({
   description,
   highlights,
   studentLife,
+  image,
 }: CityCardProps) {
   return (
     <div className="bg-white border border-border rounded-xl overflow-hidden hover:shadow-lg hover:border-primary/50 transition group">
       {/* Image Placeholder */}
-      <div className="relative h-48 bg-gradient-to-br from-primary/20 to-accent/20 group-hover:from-primary/30 group-hover:to-accent/30 transition flex items-center justify-center">
-        <span className="text-6xl">🏙️</span>
-      </div>
+      <img
+        src={image}
+        alt={name}
+        className="h-auto w-full max-h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+      />
 
-      <div className="p-8">
-        <h3 className="text-2xl font-bold text-foreground mb-2">{name}</h3>
-        <p className="text-muted-foreground mb-6">{description}</p>
+      <div className="lg:p-8 p-4">
+        <h3 className="text-xl font-bold text-foreground mb-2">{name}</h3>
+        <p className="text-muted-foreground sm:mb-6 mb-4 text-sm sm:text-base">{description}</p>
 
         <div className="mb-6">
-          <p className="text-sm font-semibold text-foreground mb-3">
+          <p className="text-sm font-semibold text-foreground mb-3 sm:text-base">
             What to Expect:
           </p>
           <div className="flex flex-wrap gap-2">

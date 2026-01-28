@@ -9,6 +9,12 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
+import istanbul from "../assets/cities/istanbul.jpg";
+import ankara from "../assets/cities/ankara.jpg";
+import izmir from "../assets/cities/izmir.jpg";
+import bursa from "../assets/cities/bursa.jpg";
+import antalya from "../assets/cities/antalya.jpg";
+
 const cities = [
   {
     name: "Istanbul",
@@ -16,6 +22,7 @@ const cities = [
     highlights: ["Modern infrastructure", "Cultural diversity", "Nightlife", "International community"],
     studentLife:
       "Largest student hub with endless entertainment, restaurants, and networking opportunities",
+    image: istanbul,
   },
   {
     name: "Ankara",
@@ -23,6 +30,7 @@ const cities = [
     highlights: ["Government center", "Academic focus", "Affordable living", "Parks and museums"],
     studentLife:
       "Calm and studious atmosphere perfect for focused education and career development",
+    image: ankara,
   },
   {
     name: "Izmir",
@@ -30,6 +38,7 @@ const cities = [
     highlights: ["Beach access", "Mediterranean lifestyle", "Modern amenities", "Student-friendly"],
     studentLife:
       "Relaxed coastal living with beautiful beaches, cafes, and a young, vibrant student community",
+    image: izmir,
   },
   {
     name: "Bursa",
@@ -37,6 +46,7 @@ const cities = [
     highlights: ["Green spaces", "Low cost of living", "Historical sites", "Education hub"],
     studentLife:
       "More affordable than major cities with excellent universities and welcoming local culture",
+    image: bursa,
   },
   {
     name: "Antalya",
@@ -44,6 +54,7 @@ const cities = [
     highlights: ["Beach tourism", "Year-round sunshine", "Modern facilities", "Tourism economy"],
     studentLife:
       "Perfect for students seeking warm weather, beaches, and a more relaxed pace of life",
+    image: antalya,
   },
 ];
 
@@ -131,6 +142,7 @@ export default function StudentCities() {
                 description={city.description}
                 highlights={city.highlights}
                 studentLife={city.studentLife}
+                image={city.image}
               />
             </SwiperSlide>
           ))}

@@ -1,20 +1,17 @@
+import logo from "../assets/logo/logo-white.png";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Linkedin, ArrowRight } from "lucide-react";
 
 export default function Footer() {
     return (
-        <footer className="bg-zinc-950 text-white pt-24 pb-12 border-t border-zinc-800">
+        <footer className="bg-zinc-950 text-white pt-24 pb-12 border-t border-zinc-900">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
                     {/* Brand Section */}
                     <div className="space-y-6">
-                        <Link to="/" className="flex items-center gap-2">
-                            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
-                                <span className="text-white font-bold text-lg">G</span>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold tracking-tight">GOMILES</h2>
-                                <p className="text-xs text-zinc-500 uppercase tracking-widest">Global Education</p>
+                        <Link to="/" className="flex items-center gap-3">
+                            <div className="h-12 flex items-center justify-center overflow-hidden">
+                                <img src={logo} alt="Gomiles Logo" className="w-full h-full object-contain" />
                             </div>
                         </Link>
                         <p className="text-zinc-400 leading-relaxed text-sm">

@@ -96,10 +96,10 @@ export default function HeroSection() {
             {/* Headline */}
             <motion.h1
               variants={itemVariants}
-              className="text-2xl sm:text-4xl lg:text-6xl font-extrabold leading-tight text-white"
+              className="text-2xl sm:text-4xl lg:text-7xl font-black leading-[1.1] text-white tracking-tight"
             >
               Study at Top Universities with
-              <span className="sm:block ml-2 sm:ml-0 text-primary">
+              <span className="sm:block text-primary">
                 Global Recognition
               </span>
             </motion.h1>

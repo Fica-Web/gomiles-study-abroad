@@ -6,92 +6,93 @@
 @tailwind utilities;
 
 @layer base {
+
   /**
    * Tailwind CSS theme
    * tailwind.config.ts expects the following color variables to be expressed as HSL values.
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    /* Gomiles Brand Colors */
+    /* Gomiles Brand Colors - Transitioned to Red */
     --background: 0 0% 100%;
-    --foreground: 220 15% 20%;
+    --foreground: 0 0% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 20%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 20%;
+    --popover-foreground: 0 0% 15%;
 
-    /* Professional blue - primary brand color */
-    --primary: 212 82% 45%;
-    --primary-foreground: 0 0% 100%;
+    /* Bold Red - Primary Brand Color */
+    --primary: 0 98% 40%;
+    --primary-foreground: 0 0% 10%;
 
-    /* Light secondary - for backgrounds and hover states */
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 212 82% 45%;
+    /* Soft Pinkish Secondary - for backgrounds and hover states */
+    --secondary: 0 100% 98%;
+    --secondary-foreground: 0 84% 50%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 14% 50%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Soft red accent - Turkey-inspired */
-    --accent: 12 81% 50%;
+    /* Vibrant Red Accent */
+    --accent: 0 84% 55%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 210 30% 90%;
-    --input: 210 30% 95%;
-    --ring: 212 82% 45%;
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 0 84% 50%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 15% 20%;
-    --sidebar-primary: 212 82% 45%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 0 84% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 12 81% 50%;
+    --sidebar-accent: 0 84% 55%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 210 30% 90%;
-    --sidebar-ring: 212 82% 45%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 84% 50%;
   }
 
   .dark {
-    --background: 220 20% 12%;
+    --background: 0 0% 8%;
     --foreground: 0 0% 98%;
 
-    --card: 220 20% 18%;
+    --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 220 20% 18%;
+    --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 212 82% 55%;
-    --primary-foreground: 220 20% 12%;
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 10%;
 
-    --secondary: 220 20% 25%;
+    --secondary: 0 0% 18%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 20% 25%;
-    --muted-foreground: 215 14% 65%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 12 81% 55%;
-    --accent-foreground: 220 20% 12%;
+    --accent: 0 84% 60%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 220 20% 25%;
-    --input: 220 20% 20%;
-    --ring: 212 82% 55%;
-    --sidebar-background: 220 20% 12%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 0 84% 55%;
+    --sidebar-background: 0 0% 8%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 212 82% 55%;
-    --sidebar-primary-foreground: 220 20% 12%;
-    --sidebar-accent: 12 81% 55%;
-    --sidebar-accent-foreground: 220 20% 12%;
-    --sidebar-border: 220 20% 25%;
-    --sidebar-ring: 212 82% 55%;
+    --sidebar-primary: 0 84% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 84% 60%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 84% 55%;
   }
 }
 

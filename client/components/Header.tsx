@@ -2,6 +2,7 @@ import { NavLink, Link } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "../assets/logo/logo.png";
 
 const navLinks = [
     { name: "Home", path: "/" },
@@ -15,17 +16,13 @@ export default function Header() {
     const [open, setOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-border">
-            <div className="max-w-7xl mx-auto px-4 sm:px-0 py-4">
+        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 py-3">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2">
-                        <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                            <span className="text-white font-bold text-lg">G</span>
-                        </div>
-                        <div className="hidden sm:block">
-                            <h1 className="text-xl font-bold text-primary">GOMILES</h1>
-                            <p className="text-xs text-muted-foreground">Study Abroad</p>
+                    <Link to="/" className="flex items-center gap-3 group">
+                        <div className="relative h-12 flex items-center justify-center overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                            <img src={logo} alt="Gomiles Logo" className="w-full h-full object-contain" />
                         </div>
                     </Link>
 

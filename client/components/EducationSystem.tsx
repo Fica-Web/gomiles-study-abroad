@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { staggerContainer, fadeInUp } from "@/lib/motion";
 
 interface DegreeInfo {
   title: string;
@@ -44,59 +46,95 @@ export default function EducationSystem() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-zinc-50 overflow-hidden">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">
-            Turkish Higher Education <span className="text-primary">System</span>
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight leading-none uppercase">
+            Turkish Higher Education <span className="text-primary italic">System</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Understanding degree structures and educational standards
+          <p className="text-lg md:text-xl text-zinc-500 font-medium italic">
+            "Understanding degree structures and international educational standards"
           </p>
-        </div>
+        </motion.div>
 
-        <div className="space-y-4">
-          <div className="bg-white border border-primary/20 rounded-lg p-6 mb-8">
-            <h3 className="font-semibold text-primary mb-3">YÖK Regulated & Bologna Process Compliant</h3>
-            <p className="text-muted-foreground text-sm">
+        <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-primary text-white rounded-2xl p-8 mb-12 shadow-2xl shadow-primary/20 border border-white/10"
+          >
+            <h3 className="text-xl font-black mb-4 tracking-tight uppercase">YÖK Regulated & Bologna Process Compliant</h3>
+            <p className="text-white/80 font-medium leading-relaxed">
               All Turkish universities are regulated by YÖK (Council of Higher Education) and follow the Bologna Process, ensuring ECTS credits and degree recognition worldwide.
             </p>
-          </div>
+          </motion.div>
 
-          {degrees.map((degree, index) => (
-            <button
-              key={index}
-              onClick={() =>
-                setExpandedIndex(expandedIndex === index ? null : index)
-              }
-              className="w-full text-left"
-            >
-              <div className="bg-white border border-border rounded-lg p-6 hover:border-primary/50 hover:shadow-md transition">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-foreground mb-2">
-                      {degree.title}
-                    </h3>
-                    <p className="text-primary font-medium">{degree.duration}</p>
-                  </div>
-                  <ChevronDown
-                    className={`text-primary transition-transform ${
-                      expandedIndex === index ? "rotate-180" : ""
-                    }`}
-                    size={24}
-                  />
-                </div>
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="space-y-4"
+          >
+            {degrees.map((degree, index) => (
+              <motion.div key={index} variants={fadeInUp}>
+                <button
+                  onClick={() =>
+                    setExpandedIndex(expandedIndex === index ? null : index)
+                  }
+                  className="w-full text-left group"
+                >
+                  <div className={`bg-white border rounded-2xl p-8 transition-all duration-500 ${expandedIndex === index
+                    ? "border-primary shadow-2xl shadow-primary/10"
+                    : "border-zinc-100 hover:border-primary/40 hover:shadow-xl"
+                    }`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h3 className={`text-xl font-bold mb-2 transition-colors ${expandedIndex === index ? "text-primary" : "text-foreground"
+                          }`}>
+                          {degree.title}
+                        </h3>
+                        <p className="text-primary font-bold uppercase tracking-widest text-xs">{degree.duration}</p>
+                      </div>
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${expandedIndex === index ? "bg-primary text-white" : "bg-zinc-100 text-zinc-400 group-hover:bg-primary/10 group-hover:text-primary"
+                        }`}>
+                        <ChevronDown
+                          className={`transition-transform duration-500 ${expandedIndex === index ? "rotate-180" : ""
+                            }`}
+                          size={20}
+                        />
+                      </div>
+                    </div>
 
-                {expandedIndex === index && (
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <p className="text-muted-foreground">
-                      {degree.description}
-                    </p>
+                    <AnimatePresence>
+                      {expandedIndex === index && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-8 pt-8 border-t border-zinc-100">
+                            <p className="text-zinc-500 font-medium leading-relaxed">
+                              {degree.description}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                )}
-              </div>
-            </button>
-          ))}
+                </button>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

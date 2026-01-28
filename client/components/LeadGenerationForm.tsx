@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Mail, Phone, User, BookOpen } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeInUp, fadeInLeft, fadeInRight } from "@/lib/motion";
 
 export default function LeadGenerationForm() {
   const [formData, setFormData] = useState({
@@ -40,234 +42,192 @@ export default function LeadGenerationForm() {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-primary/10 to-accent/10">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-foreground mb-4">
-            Start Your Journey <span className="text-primary">Today</span>
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-zinc-50 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight leading-none uppercase">
+            Start Your Journey <span className="text-primary italic">Today</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Fill out the form below to get your free counseling and personalized guidance
+          <p className="text-lg md:text-xl text-zinc-500 font-medium max-w-2xl mx-auto">
+            Fill out the form below to get your free counseling and personalized guidance from our experts
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-5 gap-8 mb-12">
-          <div className="md:col-span-3 bg-white rounded-xl shadow-lg p-8 border border-border">
+        <div className="grid lg:grid-cols-5 gap-12 mb-12 items-stretch">
+          <motion.div
+            variants={fadeInLeft}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="lg:col-span-3 bg-white rounded-3xl shadow-2xl shadow-zinc-200/50 p-10 border border-zinc-100 flex flex-col justify-center"
+          >
             {submitted ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg
-                    className="w-8 h-8 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-12"
+              >
+                <div className="w-24 h-24 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-primary/20">
+                  <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-foreground mb-2">
-                  Thank You!
-                </h3>
-                <p className="text-muted-foreground mb-6">
-                  We've received your information. Our counseling team will contact you
-                  within 24 hours.
+                <h3 className="text-3xl font-black text-foreground mb-4 tracking-tight uppercase">Thank You!</h3>
+                <p className="text-zinc-500 font-medium mb-8 text-lg">
+                  We've received your information. Our counseling team will contact you within 24 hours.
                 </p>
-                <div className="text-sm text-muted-foreground">
-                  <p className="font-semibold text-foreground mb-2">
-                    In the meantime:
-                  </p>
-                  <ul className="space-y-1">
-                    <li>Check your email for confirmation</li>
-                    <li>
-                      Call us: <span className="text-primary font-medium">+90 545 609 7227</span>
-                    </li>
-                    <li>
-                      Email us: <span className="text-primary font-medium">admission@gomilesinternational.com</span>
-                    </li>
-                  </ul>
+                <div className="bg-zinc-50 rounded-2xl p-8 border border-zinc-100">
+                  <p className="font-bold text-foreground mb-4 uppercase tracking-widest text-xs">Direct Support:</p>
+                  <div className="space-y-4">
+                    <p className="text-zinc-600 font-medium">WhatsApp: <span className="text-primary font-black">+90 545 609 7227</span></p>
+                    <p className="text-zinc-600 font-medium">Email: <span className="text-primary font-black break-all">admission@gomiles.com</span></p>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Full Name *
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-4 top-3.5 w-5 h-5 text-muted-foreground" />
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your full name"
-                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"
-                    />
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div>
+                    <label className="block text-xs font-black text-foreground mb-3 uppercase tracking-widest">Full Name</label>
+                    <div className="relative">
+                      <User className="absolute left-4 top-4 w-5 h-5 text-zinc-400" />
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        placeholder="John Doe"
+                        className="w-full pl-12 pr-4 py-4 bg-zinc-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all font-medium"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-black text-foreground mb-3 uppercase tracking-widest">Email Address</label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-4 w-5 h-5 text-zinc-400" />
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        placeholder="john@example.com"
+                        className="w-full pl-12 pr-4 py-4 bg-zinc-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all font-medium"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Email Address *
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-4 top-3.5 w-5 h-5 text-muted-foreground" />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="your@email.com"
-                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"
-                    />
+                <div className="grid sm:grid-cols-2 gap-8">
+                  <div>
+                    <label className="block text-xs font-black text-foreground mb-3 uppercase tracking-widest">Phone Number</label>
+                    <div className="relative">
+                      <Phone className="absolute left-4 top-4 w-5 h-5 text-zinc-400" />
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        required
+                        placeholder="+90 555 000 0000"
+                        className="w-full pl-12 pr-4 py-4 bg-zinc-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all font-medium"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Phone Number *
-                  </label>
-                  <div className="relative">
-                    <Phone className="absolute left-4 top-3.5 w-5 h-5 text-muted-foreground" />
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      placeholder="+90 (555) 000-0000"
-                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Interested Program *
-                  </label>
-                  <div className="relative">
-                    <BookOpen className="absolute left-4 top-3.5 w-5 h-5 text-muted-foreground pointer-events-none" />
-                    <select
-                      name="program"
-                      value={formData.program}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition appearance-none bg-white"
-                    >
-                      <option value="">Select a program...</option>
-                      <option value="medicine">Medicine (MBBS)</option>
-                      <option value="dentistry">Dentistry</option>
-                      <option value="engineering">Engineering</option>
-                      <option value="business">Business & MBA</option>
-                      <option value="computer-science">Computer Science</option>
-                      <option value="pharmacy">Pharmacy</option>
-                      <option value="architecture">Architecture</option>
-                      <option value="psychology">Psychology</option>
-                      <option value="other">Other</option>
-                    </select>
+                  <div>
+                    <label className="block text-xs font-black text-foreground mb-3 uppercase tracking-widest">Interested Program</label>
+                    <div className="relative">
+                      <BookOpen className="absolute left-4 top-4 w-5 h-5 text-zinc-400 pointer-events-none" />
+                      <select
+                        name="program"
+                        value={formData.program}
+                        onChange={handleChange}
+                        required
+                        className="w-full pl-12 pr-4 py-4 bg-zinc-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all font-medium appearance-none"
+                      >
+                        <option value="">Select program...</option>
+                        <option value="medicine">Medicine (MBBS)</option>
+                        <option value="dentistry">Dentistry</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business & MBA</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="pharmacy">Pharmacy</option>
+                        <option value="architecture">Architecture</option>
+                        <option value="psychology">Psychology</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-primary text-white py-5 rounded-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] hover:-translate-y-1 transition-all duration-300 font-black uppercase tracking-[0.2em] text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
-                  {loading ? (
-                    <>
-                      <svg
-                        className="animate-spin h-5 w-5"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                          fill="none"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Submitting...
-                    </>
-                  ) : (
-                    "Get Free Counseling"
-                  )}
+                  {loading ? "Processing..." : "Get Free Counseling"}
                 </button>
-
-                <p className="text-xs text-muted-foreground text-center">
-                  We respect your privacy. Your information will never be shared.
-                </p>
               </form>
             )}
-          </div>
+          </motion.div>
 
           {/* Contact Info */}
-          <div className="md:col-span-2">
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-border h-full flex flex-col justify-between">
-              <div className="space-y-8">
+          <motion.div
+            variants={fadeInRight}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="lg:col-span-2 space-y-8"
+          >
+            <div className="bg-primary text-white rounded-3xl p-10 h-full flex flex-col justify-between shadow-2xl shadow-primary/20 border border-white/10 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-3xl transition-all duration-700 group-hover:scale-150" />
+
+              <div className="relative z-10 space-y-10">
                 <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-4">
-                    Quick Contact
-                  </h3>
+                  <h3 className="text-2xl font-black mb-2 tracking-tight uppercase">Quick Help</h3>
+                  <p className="text-white/70 font-medium">We're here to assist you 24/7</p>
                 </div>
 
-                <div className="space-y-6">
-                  <a
-                    href="tel:+905456097227"
-                    className="flex items-start gap-4 group"
-                  >
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 group-hover:bg-primary/20 transition">
-                      <Phone className="w-5 h-5" />
+                <div className="space-y-8">
+                  <a href="tel:+905456097227" className="flex items-center gap-6 group/link">
+                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white backdrop-blur-sm group-hover/link:bg-white group-hover/link:text-primary transition-all duration-500">
+                      <Phone className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Phone</p>
-                      <p className="font-semibold text-foreground group-hover:text-primary transition">
-                        +90 545 609 7227
-                      </p>
+                      <p className="text-xs font-black text-white/50 uppercase tracking-widest mb-1">WhatsApp/Call</p>
+                      <p className="text-xl font-bold">+90 545 609 7227</p>
                     </div>
                   </a>
 
-                  <a
-                    href="mailto:admission@gomilesinternational.com"
-                    className="flex items-start gap-4 group"
-                  >
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 group-hover:bg-primary/20 transition">
-                      <Mail className="w-5 h-5" />
+                  <a href="mailto:admission@gomiles.com" className="flex items-center gap-6 group/link">
+                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white backdrop-blur-sm group-hover/link:bg-white group-hover/link:text-primary transition-all duration-500">
+                      <Mail className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Email</p>
-                      <p className="font-semibold text-foreground group-hover:text-primary transition break-all">
-                        admission@gomilesinternational.com
-                      </p>
+                      <p className="text-xs font-black text-white/50 uppercase tracking-widest mb-1">Official Support</p>
+                      <p className="text-lg font-bold break-all">admission@gomiles.com</p>
                     </div>
                   </a>
                 </div>
               </div>
 
-              <div className="pt-8 border-t border-border">
-                <p className="text-sm text-muted-foreground">
-                  <span className="block font-semibold text-foreground mb-2">
-                    Response Time
-                  </span>
-                  We typically respond within 24 hours
-                </p>
+              <div className="relative z-10 pt-10 border-t border-white/10 mt-10">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <p className="text-sm font-black uppercase tracking-widest text-white/50">Typical response: 2 Hours</p>
+                </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

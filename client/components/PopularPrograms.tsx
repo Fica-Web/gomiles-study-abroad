@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { staggerContainer, fadeInUp } from "@/lib/motion";
 import ProgramCard from "./ProgramCard";
 
 const programs = [
@@ -51,28 +53,41 @@ const programs = [
 
 export default function PopularPrograms() {
   return (
-    <section id="programs" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section id="programs" className="py-24 px-4 sm:px-6 lg:px-8 bg-zinc-50 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">
-            Popular <span className="text-primary">Programs</span>
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight leading-none uppercase">
+            Popular <span className="text-primary italic">Programs</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Wide range of programs across various disciplines and specializations
+          <p className="text-lg md:text-xl text-zinc-500 max-w-2xl mx-auto font-medium italic">
+            "A wide range of programs across various disciplines and specializations"
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {programs.map((program, index) => (
-            <ProgramCard
-              key={index}
-              category={program.category}
-              programs={program.programs}
-              icon={program.icon}
-              description={program.description}
-            />
+            <motion.div key={index} variants={fadeInUp}>
+              <ProgramCard
+                category={program.category}
+                programs={program.programs}
+                icon={program.icon}
+                description={program.description}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

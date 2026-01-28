@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { staggerContainer, fadeInUp } from "@/lib/motion";
 import UniversityCard from "./UniversityCard";
 
 import medipol from "../assets/universities/medipol.jpg";
@@ -70,29 +72,42 @@ const universities = [
 
 export default function PartnerUniversities() {
   return (
-    <section id="universities" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="universities" className="py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">
-            Top Partner <span className="text-primary">Universities</span>
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight leading-none uppercase">
+            Top Partner <span className="text-primary italic">Universities</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-zinc-500 max-w-2xl mx-auto font-medium">
             Partner with leading institutions across Turkey recognized for academic excellence
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
           {universities.map((uni, index) => (
-            <UniversityCard
-              key={index}
-              name={uni.name}
-              location={uni.location}
-              founded={uni.founded}
-              specialties={uni.specialties}
-              image={uni.image}
-            />
+            <motion.div key={index} variants={fadeInUp}>
+              <UniversityCard
+                name={uni.name}
+                location={uni.location}
+                founded={uni.founded}
+                specialties={uni.specialties}
+                image={uni.image}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

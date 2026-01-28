@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { staggerContainer, fadeInUp } from "@/lib/motion";
 import { CheckCircle, Clock } from "lucide-react";
 
 const steps = [
@@ -54,62 +56,82 @@ const steps = [
 
 export default function AdmissionProcess() {
   return (
-    <section id="admission" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section id="admission" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/30 overflow-hidden">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-foreground mb-4">
-            Admission & Visa <span className="text-primary">Process</span>
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight leading-none uppercase">
+            Admission & Visa <span className="text-primary italic">Process</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Step-by-step guidance through your journey to Turkish education
+          <p className="text-lg md:text-xl text-zinc-500 max-w-2xl mx-auto font-medium italic">
+            "Step-by-step guidance through your journey to Turkish education"
           </p>
-        </div>
+        </motion.div>
 
         {/* Timeline */}
-        <div className="space-y-6">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
+          className="space-y-6"
+        >
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-white border border-border rounded-xl p-8 hover:shadow-md transition relative"
+              variants={fadeInUp}
+              className="bg-white border border-border rounded-2xl p-8 hover:shadow-xl hover:border-primary/20 transition-all duration-300 relative group"
             >
               {/* Step Number Circle */}
-              <div className="absolute -left-4 top-8 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">
+              <div className="absolute -left-4 top-8 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-black text-sm shadow-xl transition-transform group-hover:scale-110">
                 {step.number}
               </div>
 
               {/* Connector Line */}
               {index < steps.length - 1 && (
-                <div className="absolute -left-0.5 top-20 w-0.5 h-24 bg-gradient-to-b from-primary to-transparent"></div>
+                <div className="absolute -left-0.5 top-20 w-0.5 h-24 bg-gradient-to-b from-primary to-transparent opacity-30"></div>
               )}
 
               <div className="ml-8">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+                <div className="flex items-start justify-between mb-4">
+                  <h3 className="text-xl font-bold text-foreground flex items-center gap-3 group-hover:text-primary transition-colors">
+                    <CheckCircle className="w-6 h-6 text-primary flex-shrink-0" />
                     {step.title}
                   </h3>
                 </div>
 
-                <p className="text-muted-foreground mb-4">{step.description}</p>
+                <p className="text-zinc-500 mb-6 font-medium leading-relaxed">{step.description}</p>
 
-                <div className="flex items-center gap-2 text-sm font-medium text-primary">
+                <div className="flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-widest">
                   <Clock className="w-4 h-4" />
                   Timeline: {step.duration}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Total Timeline */}
-        <div className="mt-12 bg-primary/10 border border-primary/20 rounded-xl p-8 text-center">
-          <h3 className="text-2xl font-bold text-foreground mb-2">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-16 bg-primary text-white rounded-2xl p-10 text-center shadow-2xl shadow-primary/20 relative overflow-hidden group"
+        >
+          <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <h3 className="text-3xl font-black mb-4 tracking-tight uppercase">
             Total Timeline: 4-6 Months
           </h3>
-          <p className="text-muted-foreground">
-            From initial consultation to arrival in Turkey and enrollment
+          <p className="text-white/80 font-medium text-lg">
+            From initial consultation to arrival in Turkey and enrollment — we handle the complexity for you.
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

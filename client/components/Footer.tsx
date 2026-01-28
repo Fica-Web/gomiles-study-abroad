@@ -1,21 +1,44 @@
 import logo from "../assets/logo/logo-white.png";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Linkedin, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeInUp } from "@/lib/motion";
+
+const SocialIcon = ({ icon }: { icon: React.ReactNode }) => (
+    <button className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center text-zinc-400 hover:bg-primary hover:text-white transition-all duration-300">
+        {icon}
+    </button>
+);
+
+const FooterLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
+    <li>
+        <Link to={to} className="text-zinc-500 hover:text-primary transition-colors flex items-center gap-2 group">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary scale-0 group-hover:scale-100 transition-transform" />
+            {children}
+        </Link>
+    </li>
+);
 
 export default function Footer() {
     return (
-        <footer className="bg-zinc-950 text-white pt-24 pb-12 border-t border-zinc-900">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <footer className="bg-zinc-950 text-white pt-24 pb-12 border-t border-zinc-900 overflow-hidden">
+            <motion.div
+                variants={fadeInUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+            >
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
                     {/* Brand Section */}
-                    <div className="space-y-6">
+                    <div className="space-y-8">
                         <Link to="/" className="flex items-center gap-3">
                             <div className="h-12 flex items-center justify-center overflow-hidden">
                                 <img src={logo} alt="Gomiles Logo" className="w-full h-full object-contain" />
                             </div>
                         </Link>
-                        <p className="text-zinc-400 leading-relaxed text-sm">
-                            Empowering students to achieve their dreams of studying abroad in Turkey. We provide comprehensive guidance from university selection to visa processing.
+                        <p className="text-zinc-500 leading-relaxed text-sm font-medium">
+                            Empowering the next generation of global leaders to achieve their dreams of studying abroad in Turkey. Comprehensive guidance from selection to settlement.
                         </p>
                         <div className="flex gap-4 pt-2">
                             <SocialIcon icon={<Facebook size={18} />} />
@@ -27,8 +50,8 @@ export default function Footer() {
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-white mb-6">Explore</h3>
-                        <ul className="space-y-4 text-sm text-zinc-400">
+                        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-white/40 mb-8">Explore</h3>
+                        <ul className="space-y-4 text-sm font-bold">
                             <FooterLink to="/why-study">Why Turkey?</FooterLink>
                             <FooterLink to="/universities">Universities</FooterLink>
                             <FooterLink to="/programs">Programs</FooterLink>
@@ -39,43 +62,49 @@ export default function Footer() {
 
                     {/* Support & Contact */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-white mb-6">Contact</h3>
-                        <ul className="space-y-6 text-sm text-zinc-400">
-                            <li className="flex items-start gap-3 group cursor-pointer">
-                                <MapPin size={18} className="text-primary mt-0.5 group-hover:text-primary/80 transition-colors" />
-                                <span className="group-hover:text-white transition-colors">
+                        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-white/40 mb-8">Contact</h3>
+                        <ul className="space-y-6 text-sm">
+                            <li className="flex items-start gap-4 group cursor-pointer">
+                                <div className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <MapPin size={18} />
+                                </div>
+                                <span className="text-zinc-400 font-medium group-hover:text-white transition-colors">
                                     Istanbul, Turkey<br />
                                     Central Business District
                                 </span>
                             </li>
-                            <li className="flex items-center gap-3 group cursor-pointer">
-                                <Mail size={18} className="text-primary group-hover:text-primary/80 transition-colors" />
-                                <a href="mailto:admission@gomilesinternational.com" className="group-hover:text-white transition-colors">
-                                    admission@gomilesinternational.com
+                            <li className="flex items-center gap-4 group cursor-pointer">
+                                <div className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <Mail size={18} />
+                                </div>
+                                <a href="mailto:admission@gomiles.com" className="text-zinc-400 font-medium group-hover:text-white transition-colors">
+                                    admission@gomiles.com
                                 </a>
                             </li>
-                            <li className="flex items-center gap-3 group cursor-pointer">
-                                <Phone size={18} className="text-primary group-hover:text-primary/80 transition-colors" />
-                                <a href="tel:+905456097227" className="group-hover:text-white transition-colors">
+                            <li className="flex items-center gap-4 group cursor-pointer">
+                                <div className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <Phone size={18} />
+                                </div>
+                                <a href="tel:+905456097227" className="text-zinc-400 font-medium group-hover:text-white transition-colors">
                                     +90 545 609 7227
                                 </a>
                             </li>
                         </ul>
                     </div>
 
-                    {/* Newsletter (Simulated) */}
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-white mb-6">Stay Updated</h3>
-                        <p className="text-zinc-400 text-sm mb-4">
-                            Subscribe to our newsletter for scholarship updates and admission news.
+                    {/* Newsletter */}
+                    <div className="space-y-6">
+                        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-white/40 mb-8">Daily Updates</h3>
+                        <p className="text-zinc-500 text-sm font-medium">
+                            Join 5,000+ students receiving scholarship news.
                         </p>
                         <div className="flex gap-2">
                             <input
                                 type="email"
-                                placeholder="Enter your email"
-                                className="bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-full transition-all"
+                                placeholder="Email address"
+                                className="bg-zinc-900 border-none rounded-xl px-5 py-3.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 w-full transition-all font-medium"
                             />
-                            <button className="bg-primary hover:bg-primary/90 text-white rounded-lg p-2.5 transition-colors">
+                            <button className="bg-primary hover:bg-primary/80 text-white rounded-xl px-4 transition-all duration-300 shadow-xl shadow-primary/10">
                                 <ArrowRight size={18} />
                             </button>
                         </div>
@@ -83,36 +112,17 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-zinc-500 text-sm">
-                        © {new Date().getFullYear()} Gomiles International LLC. All rights reserved.
+                <div className="border-t border-zinc-900 pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <p className="text-zinc-600 text-xs font-medium uppercase tracking-widest">
+                        © {new Date().getFullYear()} Gomiles International. Crafted for Excellence.
                     </p>
-                    <div className="flex gap-8 text-sm text-zinc-500">
-                        <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-                        <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-                        <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+                    <div className="flex gap-10 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600">
+                        <a href="#" className="hover:text-white transition-colors">Privacy</a>
+                        <a href="#" className="hover:text-white transition-colors">Terms</a>
+                        <a href="#" className="hover:text-white transition-colors">Cookie</a>
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </footer>
-    );
-}
-
-function SocialIcon({ icon }: { icon: React.ReactNode }) {
-    return (
-        <a href="#" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-400 hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">
-            {icon}
-        </a>
-    );
-}
-
-function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
-    return (
-        <li>
-            <Link to={to} className="hover:text-primary transition-colors flex items-center gap-2 group">
-                <span className="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                <span className="group-hover:translate-x-1 transition-transform">{children}</span>
-            </Link>
-        </li>
     );
 }

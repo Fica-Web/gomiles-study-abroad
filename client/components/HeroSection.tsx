@@ -1,67 +1,141 @@
+import { motion, easeOut } from 'framer-motion';
+import heroImage from '../assets/hero.jpg';
+import mobileHeroImage from '../assets/hero-mob.jpg';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: easeOut,
+    },
+  },
+};
+
+const bgVariants = {
+  hidden: { scale: 1.05 },
+  show: {
+    scale: 1,
+    transition: {
+      duration: 1.2,
+      ease: easeOut,
+    },
+  },
+};
+
 export default function HeroSection() {
   return (
-    <section className="relative bg-gradient-to-br from-primary/5 to-accent/5 pt-20 pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -mr-48 -mt-48"></div>
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full -ml-40 -mb-40"></div>
+    <section className="relative min-h-[90vh] overflow-hidden">
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <div className="space-y-8">
-            <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
-                Ultimate Guide to Studying in <span className="text-primary">Turkey</span>
-              </h1>
-              <p className="mt-6 text-lg sm:text-xl text-muted-foreground">
-                Study Medicine, Engineering & Business in Turkey with Globally Recognized Degrees
-              </p>
-            </div>
+      {/* ===== MOBILE BACKGROUND ===== */}
+      <motion.div
+        variants={bgVariants}
+        initial="hidden"
+        animate="show"
+        className="absolute inset-0 lg:hidden"
+      >
+        <img
+          src={mobileHeroImage}
+          alt="Study in Turkey"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80" />
+      </motion.div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-primary text-white px-8 py-4 rounded-lg hover:bg-primary/90 transition font-semibold text-lg">
+      {/* ===== DESKTOP BACKGROUND ===== */}
+      <motion.div
+        variants={bgVariants}
+        initial="hidden"
+        animate="show"
+        className="absolute inset-0 hidden lg:block"
+      >
+        <img
+          src={heroImage}
+          alt="Study in Turkey"
+          className="w-full h-full object-cover object-right"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-transparent" />
+      </motion.div>
+
+      {/* ===== CONTENT ===== */}
+      <div className="relative z-10 min-h-[90vh] flex lg:items-center items-end lg:pb-0 sm:pb-20 pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 w-full">
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+            className="
+              max-w-2xl mx-auto lg:mx-0
+              space-y-4 sm:space-y-6
+              text-center lg:text-left
+            "
+          >
+
+            {/* Badge */}
+            <motion.span
+              variants={itemVariants}
+              className="inline-flex items-center justify-center rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-sm font-medium text-white"
+            >
+              Study in Turkey
+            </motion.span>
+
+            {/* Headline */}
+            <motion.h1
+              variants={itemVariants}
+              className="text-2xl sm:text-4xl lg:text-6xl font-extrabold leading-tight text-white"
+            >
+              Study at Top Universities with
+              <span className="sm:block ml-2 sm:ml-0 text-primary">
+                Global Recognition
+              </span>
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              variants={itemVariants}
+              className="text-sm sm:text-base lg:text-xl text-white/85"
+            >
+              Medicine, Engineering, and Business programs taught in English —
+              with complete admission support from start to finish.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4"
+            >
+              <button className="rounded-xl bg-primary px-7 py-3 text-base sm:text-lg font-semibold text-white hover:bg-primary/90 transition shadow-xl shadow-primary/30">
                 Apply Now
               </button>
-              <button className="bg-white text-primary border-2 border-primary px-8 py-4 rounded-lg hover:bg-primary/5 transition font-semibold text-lg">
+
+              <button className="rounded-xl border border-white/30 bg-white/10 backdrop-blur px-7 py-3 text-base sm:text-lg font-semibold text-white hover:bg-white/20 transition">
                 Free Counseling
               </button>
-            </div>
+            </motion.div>
 
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-2 gap-6 pt-8">
-              <div>
-                <p className="text-3xl font-bold text-primary">500+</p>
-                <p className="text-muted-foreground">Students Placed</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-primary">50+</p>
-                <p className="text-muted-foreground">Partner Universities</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-primary">15+</p>
-                <p className="text-muted-foreground">Countries Represented</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-primary">10+</p>
-                <p className="text-muted-foreground">Years of Experience</p>
-              </div>
-            </div>
-          </div>
+            {/* Trust */}
+            <motion.p
+              variants={itemVariants}
+              className="text-sm text-white/70"
+            >
+              Partnered with leading universities across Turkey
+            </motion.p>
 
-          {/* Image placeholder */}
-          <div className="hidden md:block">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl"></div>
-              <div className="relative bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-12 h-96 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">🎓</div>
-                  <p className="text-muted-foreground text-lg">
-                    Quality Education in Turkey
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
